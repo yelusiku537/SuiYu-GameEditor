@@ -18,7 +18,8 @@
 
 - **自动实现已提交**：P01-01 至 P01-03 的 14 个 fixture、14 组 evidence、行为文档、兼容性矩阵与 `scripts/phase01-check.ps1` 已在仓库中，`phase01.yml` CI 入口固定 Ren'Py 8.6.1 SDK。
 - **独立审计（P1-A01）**：在基线 `adb9b6d` 上做 46 项静态核对，38 项通过；2 项低风险缺陷（`docs/compatibility/evidence/02-default/expected.jsonl` 末行缺换行、`docs/compatibility/transitions.md` 截断哈希笔误）与 3 项口径问题已逐条记录，均未改动既有基线。
-- **未执行**：`scripts/phase01-check.ps1` 的实跑（需 Windows 11 x64 + PowerShell 7 + Ren'Py 8.6.1 SDK）与 P1-V01–P1-V04 的人工 GUI / 像素 / 试听观察。按“状态变更只认运行证据”，阶段 01 记为**部分完成**，Issue #1 的四个复选框暂不勾选。
+- **CI 实跑（2026-12-13）**：推送后 `phase01` workflow 在 `windows-2025` runner 上通过（[run 49123416309](https://github.com/yelusiku537/SuiYu-GameEditor/actions/runs/49123416309)）：`==> Harness copies match`、14 个 fixture 全部 `OK`、结尾 `Phase 01 checks passed (14 fixtures).`，退出码 0——即 `lint --error-code`、`test <case>`、非截图记录逐字节复现、`expected.jsonl` 有序子序列四项实测均成立。同次推送的 `phase0` GUI smoke（[run 49123416288](https://github.com/yelusiku537/SuiYu-GameEditor/actions/runs/49123416288)）因 “Ren'Py GUI window could not be activated” 失败一次，与本次文档改动无关，属 runner 侧 GUI 波动，已重跑。
+- **未执行**：P1-V01–P1-V04 的人工 GUI / 像素 / 试听观察（主菜单点击、排版、层序、试听、转场观感）。审计宿主是移动端 Linux，无法本地执行 `lint`/`test`，故 P1-A01 报告只做静态核对，并以本次 CI 实跑作为补证。按“状态变更只认运行证据”，阶段 01 记为**部分完成**，Issue #1 的四个复选框仍不勾选。
 - 审计材料：[审计报告](../review-artifacts/p1/P1-A01/automated-audit.md) · [问题清单](../review-artifacts/p1/P1-A01/findings.md) · [机器可读结果](../review-artifacts/p1/P1-A01/audit-results.json) · [审计脚本](../review-artifacts/p1/P1-A01/audit_phase01.py)
 
 ## 阶段 00 完成结论

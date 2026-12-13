@@ -220,3 +220,15 @@ P1-V01–P1-V04 要求的 GUI/像素/试听观察仍需 Windows 图形环境，�
 ## 10. 结论
 
 在 `adb9b6d` 基线上，阶段 01 的**自动证据链在仓库内部自洽**：fixture、evidence、验收记录、矩阵、文档与 CI 引脚之间没有数量、链接或等级错配；两处低风险文字/格式缺陷与三处口径漂移已逐条列出。**实跑与人工观察仍未执行**，因此本任务只能支持“自动工程实现完成”的判断，不能替 P1-M01 给出阶段 01 正式验收通过结论。
+
+## 11. 补记：推送后的 CI 实跑（2026-12-13）
+
+§7 记录的“本机未执行”在推送后由仓库自带的 Windows CI 补上：
+
+- **phase01**：[run 49123416309](https://github.com/yelusiku537/SuiYu-GameEditor/actions/runs/49123416309)，commit `1501c4a`，`windows-2025`，结论 **success**。日志含
+  `==> Harness copies match (SHA-256 014B9F54…BFF77B0)`、14 个 fixture 的 `OK (N records)`、结尾 `Phase 01 checks passed (14 fixtures).`，进程退出码 0。
+  这等于实测了本审计无法覆盖的四项：`lint --error-code`、`test <case> --savedir`、非截图记录与提交基线逐字节一致、`expected.jsonl` 有序子序列命中。
+- **phase0**：[run 49123416288](https://github.com/yelusiku537/SuiYu-GameEditor/actions/runs/49123416288) 在同一次推送中失败，失败点为 `Ren'Py GUI window could not be activated`（GUI smoke 的窗口激活步骤），与本次文档/审计改动无关；同一 commit 在分支 `agent/p1-a01-audit` 上的 phase0 run 49123414381 为 success，属 runner 侧 GUI 波动，已重跑。
+- 结论不变：**自动证据链在实跑层面成立**（CI 复核了基线与 harness），但 P1-V01–P1-V04 的人工 GUI / 像素 / 试听观察仍未执行，阶段 01 仍应为“部分完成”。
+
+本节是对 §7“未执行”清单的补证说明，不修改 §5 的静态审计结论，也不改变 F-01/F-02 等文档缺陷的记录。
