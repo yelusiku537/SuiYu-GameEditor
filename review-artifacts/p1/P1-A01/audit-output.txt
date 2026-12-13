@@ -1,0 +1,101 @@
+[PASS] I01 fixture 目录集合与 $Plan 一致
+    目录 14 个 / Plan 14 个；缺失=[] 多余=[]
+[PASS] I02 每个 fixture 具备 game/script.rpy 与 game/zz_evidence.rpy
+    缺失: 无
+[PASS] I03 evidence 目录集合与 fixture 一一对应
+    目录 14 个；缺失=[] 多余=[]
+[PASS] I04 每个 evidence 目录含 actual/expected/run.log（01-startup 另含 structural.json）
+    14 组齐全
+[PASS] I05 仓库内不存在 PNG 本体（截图只存元数据）
+    *.png 命中 0 个
+[PASS] H01 harness 与全部 fixture 副本逐字节一致
+    14 份副本；不一致=无
+[PASS] H02 验收记录中的 harness SHA-256 与实测一致
+    实测 014b9f54abc2dd1fc71d781ad00f7fdc0bccefcb9f8f4d5d4203416b0bff77b0；文档 ['014B9F54ABC2DD1FC71D781AD00F7FDC0BCCEFCB9F8F4D5D4203416B0BFF77B0']
+[FAIL] S01 全部 JSONL 为合法 UTF-8/LF/JSON 对象
+    02-default/expected.jsonl: 文件末尾缺少换行
+[PASS] S02 JSONL 键顺序符合 README §3「键排序」
+    乱序记录: 无
+[PASS] S03 expected.jsonl 是 actual.jsonl 的有序子序列（复刻检查脚本第⑥步）
+    14/14 命中
+[PASS] L01 run.log 的 fixture/testcases/记录数/种类/截图与 actual.jsonl 一致
+    14/14 一致
+[PASS] L02 截图记录含 name/present/bytes/sha256（矩阵 §2 承诺）
+    共 5 条截图记录
+[PASS] P01 轨迹中 file 仅限 game/ 且不含 zz_evidence.rpy，字段无绝对路径
+    全部为仓库相对路径
+[PASS] V01 验收记录 §3 逐 fixture 表与证据一致（名称/用例/记录数/lint/结果）
+    14/14 行一致
+[PASS] V02 验收记录 §4 证据路径表 14 行且链接可解析
+    行数 14；无效链接 无
+[PASS] V03 验收记录 §5.1 声明的 5 个截图名与证据一致
+    文档 ['display_final_layer', 'menu_choice_shown', 'say_plain_narration', 'startup_at_start', 'transition_final']；证据 ['display_final_layer', 'menu_choice_shown', 'say_plain_narration', 'startup_at_start', 'transition_final']
+[PASS] M01 矩阵 14 行齐全、7 列非空、链接可解析、fixture 存在
+    14/14 行完整
+[PASS] M02 矩阵等级取值落在 README §8 词表
+    全部合法
+[PASS] M03 矩阵统计行（条数与编号区间）与表格一致
+    必须兼容 11 / 允许不同 2 / 暂不支持 1，共 14 条；统计行声明共 14 条
+[PASS] M04 矩阵 §4 声明（14 条均未人工确认）在每份行为文档中可核对
+    缺「自动轨迹 vs 人工观察」小节: 无；未写明未人工确认: 无
+[PASS] D01 每份行为文档含 README §2 规定的 7 个小节
+    13 份文档齐全
+[PASS] D02 行为文档「目标兼容等级」与矩阵等级一致
+    全部一致
+[PASS] D03 docs/compatibility 下无未登记的行为文档
+    未登记: 无
+[PASS] T01 每个 $Plan testcase 都在 fixture 的 script.rpy 中定义
+    缺失: 无（19 个用例全部定义）
+[WARN] T02 fixture 无未纳入 $Plan 的游离 testcase
+    p01-02-default: ['default_after_load']
+[PASS] T03 每个 fixture 含 label start 与 testsuite 块
+    缺 label start: 无；缺 testsuite: 无
+[PASS] T04 fixture 中声明的截图名与 actual.jsonl 一致
+    5 处截图全部对应
+[PASS] T05 expected.jsonl 的记录种类都能在 actual.jsonl 中找到
+    14/14 一致
+[PASS] T06 文档缺失复测条件（README §9）
+    无文档完全不写复测条件
+[WARN] T06b 复测条件写在「限制/复测条件」小节（README §9 位置要求）
+    写在 自动轨迹 vs 人工观察 小节而非 限制/复测条件: B02:label.md；B03:jump.md；B04:call-return.md；B05:say.md；B06:menu.md；B07:variables.md；B08:variables.md；B09:display.md；B10:audio.md；B11:transitions.md；B12:save-load.md；B13:rollback.md；B14:screen-atl-python.md
+[PASS] T07 每份文档「上游代码路径与符号」指到具体 .py 文件
+    13 份文档齐全
+[PASS] T08 每份文档「fixture」小节点名对应 fixture 目录
+    13 份文档齐全
+[PASS] T09 矩阵「负责阶段」均含阶段 1 与至少一个下游阶段
+    14/14 行齐全
+[PASS] T10 验收记录 §7 下游决策表存在且每行有依据
+    行数 7
+[PASS] D04 docs/compatibility 内相对链接全部可解析
+    全部可解析
+[PASS] W01 phase01 CI workflow 引脚与调用关系完整
+    SHA/下载/脚本/runner 均匹配
+[PASS] C01 所有 SDK SHA-256 引脚与固定值一致
+    共 19 处；异常 无
+[WARN] D05 PROJECT_STATUS 的阶段 01 状态与仓库现状一致
+    PROJECT_STATUS 写「未开始」，但 P1 任务书第 1 节称阶段 01 主要工程实现已提交、仅缺验收（属 P1-M01 职权，本任务只记录）
+[PASS] D06 任务书声明的 fixture/evidence 数量与仓库一致
+    任务书 [('14', '14')]；实际 fixture 14 / evidence 14
+[PASS] D07 README §8 等级定义存在且含三档
+    §8 三档等级齐全
+[FAIL] T11 文档中引用的截图 bytes/sha256 与证据一致
+    transitions.md: 0b7c5f…4514e4 不匹配任何截图 sha256
+[PASS] X02 structural.json 源映射与 fixture 源码逐行对得上
+    label/define/screen 条目全部命中真实行
+[INFO] X03 structural.json 版本字段
+    engine_sdk='renpy-8.6.1-sdk'，engine_version_reported=None（报告值为 null：`run --json-dump` 未回填版本，版本一致性由 run.log/验收记录承担）
+[PASS] X01 01-startup/structural.json 可解析且非空
+    顶层键: ['compile', 'engine_sdk', 'engine_version_reported', 'source_map']
+[INFO] ENV1 本审计执行环境（与固定验收环境不同）
+    Linux-6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k-aarch64-with；machine=aarch64；pwsh=False；renpy.exe=False；结论：phase01-check.ps1 的实跑（lint/test）在本环境不可执行，本报告不给出实跑通过结论
+[INFO] ENV2 固定 SDK 归档可达性探测
+    HEAD https://www.renpy.org/dl/8.6.1/renpy-8.6.1-sdk.zip -> HTTP 200, Content-Length 163957166 字节（未下载、未校验 SHA；校验需在 Windows/CI 侧执行）
+
+========================================================================
+合计 46 项：PASS 38 / FAIL 2 / WARN 3 / INFO 3
+  FAIL S01 全部 JSONL 为合法 UTF-8/LF/JSON 对象: 02-default/expected.jsonl: 文件末尾缺少换行
+  FAIL T11 文档中引用的截图 bytes/sha256 与证据一致: transitions.md: 0b7c5f…4514e4 不匹配任何截图 sha256
+  WARN T02 fixture 无未纳入 $Plan 的游离 testcase: p01-02-default: ['default_after_load']
+  WARN T06b 复测条件写在「限制/复测条件」小节（README §9 位置要求）: 写在 自动轨迹 vs 人工观察 小节而非 限制/复测条件: B02:label.md；B03:jump.md；B04:call-return.md；B05:say.md；B06:menu.md；B07:variables.md；B08:variables.md；B09:display.md；B10:audio.md；B11:transitions.md；B12:save-load.md；B13:r
+  WARN D05 PROJECT_STATUS 的阶段 01 状态与仓库现状一致: PROJECT_STATUS 写「未开始」，但 P1 任务书第 1 节称阶段 01 主要工程实现已提交、仅缺验收（属 P1-M01 职权，本任务只记录）
+结果已写入 review-artifacts/p1/P1-A01/audit-results.json
