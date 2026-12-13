@@ -2,17 +2,24 @@
 
 > 用途：公开、不含个人信息的项目进度与规范索引。具体证据、命令和限制以链接的源文档为准；本文件只做汇总，不替代验收记录。
 >
-> 最近更新：2026-11-22（Asia/Shanghai）
+> 最近更新：2026-12-13（Asia/Shanghai）
 
 ## 当前阶段
 
 | 阶段 | 名称 | 状态 | 主要证据 |
 | --- | --- | --- | --- |
 | **00（P0）** | 仓库、许可证和开发环境基线 | **已完成** | [验收记录](development/phase0-verification.md) · [阶段计划](superpowers/plans/phase-00/README.md) |
-| 01 | Ren'Py 源码分析与行为地图 | 未开始 | [阶段计划](superpowers/plans/phase-01/README.md) |
+| 01 | Ren'Py 源码分析与行为地图 | **部分完成**（自动实现与审计已完成；正式验收待实跑复核与人工观察） | [阶段计划](superpowers/plans/phase-01/README.md) · [验收记录](compatibility/PHASE01_VERIFICATION.md) · [审计报告](../review-artifacts/p1/P1-A01/automated-audit.md) |
 | 02–14 | 游戏包格式、运行时、脚本语言、编辑器、效果与生态 | 未开始 | [阶段计划索引](superpowers/plans/README.md) |
 
 路线图与可认领任务统一在 [Issue #1「路线图 TODO 合集 · 阶段 01–14」](https://github.com/yelusiku537/SuiYu-GameEditor/issues/1) 追踪。阶段 00 不在该合集内，其完成状态以本文件和验收记录为准。
+
+## 阶段 01 状态说明（2026-12-13）
+
+- **自动实现已提交**：P01-01 至 P01-03 的 14 个 fixture、14 组 evidence、行为文档、兼容性矩阵与 `scripts/phase01-check.ps1` 已在仓库中，`phase01.yml` CI 入口固定 Ren'Py 8.6.1 SDK。
+- **独立审计（P1-A01）**：在基线 `adb9b6d` 上做 46 项静态核对，38 项通过；2 项低风险缺陷（`docs/compatibility/evidence/02-default/expected.jsonl` 末行缺换行、`docs/compatibility/transitions.md` 截断哈希笔误）与 3 项口径问题已逐条记录，均未改动既有基线。
+- **未执行**：`scripts/phase01-check.ps1` 的实跑（需 Windows 11 x64 + PowerShell 7 + Ren'Py 8.6.1 SDK）与 P1-V01–P1-V04 的人工 GUI / 像素 / 试听观察。按“状态变更只认运行证据”，阶段 01 记为**部分完成**，Issue #1 的四个复选框暂不勾选。
+- 审计材料：[审计报告](../review-artifacts/p1/P1-A01/automated-audit.md) · [问题清单](../review-artifacts/p1/P1-A01/findings.md) · [机器可读结果](../review-artifacts/p1/P1-A01/audit-results.json) · [审计脚本](../review-artifacts/p1/P1-A01/audit_phase01.py)
 
 ## 阶段 00 完成结论
 
@@ -40,7 +47,7 @@
 
 - Ren'Py GUI 验收仅覆盖自动 smoke，人工像素观察仍待后续阶段按特性补充（不影响阶段 00 完成判定）。
 - Rust MSVC linker / Windows SDK 的具体来源尚未单独定位，阶段 00 Rust 构建实际通过，来源待补，见[工具链台账](development/toolchain.md)。
-- 阶段 01 及以后的功能、性能与兼容性结论尚未产生，不得对外宣称已达成。
+- 阶段 01 的自动兼容性证据已产生，并经 P1-A01 静态审计确认仓库内部一致；但实跑复核与人工 GUI/像素/试听观察仍未执行，正式验收未完成。阶段 02 及以后的功能、性能与兼容性结论尚未产生，不得对外宣称已达成。
 
 ## 隐私与数据边界
 
